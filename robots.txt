@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jottasdigital.com.br/sitemap.xml
