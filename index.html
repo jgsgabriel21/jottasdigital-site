@@ -457,6 +457,18 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
  .bigword{font-size:17.5vw;letter-spacing:0;margin-top:30px}
  .fwa{width:56px;height:56px;right:16px;bottom:16px}.fwa svg{width:30px;height:30px}
 }
+
+/* hover: every card lights up like the featured one */
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(30,91,255,.5),rgba(12,28,80,.9) 70%);opacity:0;transition:opacity .45s;z-index:0;pointer-events:none}
+.card>*:not(.n){position:relative;z-index:1}.card .n{z-index:1;transition:-webkit-text-stroke-color .35s,text-shadow .35s}
+.card:before{z-index:1}
+.card:hover:after{opacity:1}.card.feat:after{opacity:.75}
+.card:hover,.card.feat:hover{border-color:var(--cyan);box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 50px rgba(34,200,255,.3)}
+.card .ico{transition:background .35s,box-shadow .35s,border-color .35s}
+.card .ico svg{transition:color .35s}
+.card:hover .ico{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;box-shadow:0 0 34px rgba(34,200,255,.55)}
+.card:hover .ico svg{color:#fff}
+.card:hover .n{-webkit-text-stroke-color:var(--cyan);text-shadow:0 0 18px rgba(34,200,255,.5)}
 </style>
 </head>
 <body>
