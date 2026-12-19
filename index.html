@@ -1706,11 +1706,11 @@ document.querySelectorAll('.hero-art .chip').forEach(c=>{const n=c.querySelector
 (()=>{const ph=document.getElementById('demo');if(!ph)return;
  const P=[
   {n:'Água Crystal sem gás 500ml',p:2.99,c:'agua',img:'crystal-500'},
-  {n:'Água Crystal com gás 500ml',p:3.49,c:'agua',img:'crystal-gas',t:'new'},
-  {n:'Coca-Cola Original 2L',p:12.99,o:14.49,c:'refri',img:'coca-2l',t:'promo'},
+  {n:'Água Crystal com gás 500ml',p:3.49,c:'agua',img:'crystal-gas'},
+  {n:'Coca-Cola Original 2L',p:12.99,o:14.49,c:'refri',img:'coca-2l'},
   {n:'Coca-Cola Original lata 350ml',p:4.99,c:'refri',img:'coca-lata'},
   {n:'Heineken garrafa 600ml',p:13.99,c:'cerveja',img:'heineken-600'},
-  {n:'Brahma Duplo Malte lata 269ml',p:3.79,c:'cerveja',img:'brahma-dm',t:'new'}];
+  {n:'Brahma Duplo Malte lata 269ml',p:3.79,c:'cerveja',img:'brahma-dm'}];
  const q=P.map(()=>0);let f='all',user=false;
  const $=c=>ph.querySelector(c),list=$('.ap-list'),cart=$('.ap-cart'),bar=$('.ap-bar'),cbtn=$('.ap-cartbtn'),msgs=$('.ap-msgs'),send=$('.ap-send'),nw=$('.ap-new');
  const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
