@@ -485,6 +485,17 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 .card:hover .ico{background:linear-gradient(160deg,#1a3a92,#0d1d55) padding-box,linear-gradient(135deg,#fff,#22C8FF 40%,#1E5BFF) border-box;box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 44px rgba(34,200,255,.6),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(-3px)}
 .card:hover .ico svg{transform:scale(1.12) rotate(-6deg)}
 @media (max-width:640px){.card .ico{width:62px;height:62px}.card .ico svg{width:40px;height:40px}}
+
+/* editorial eyebrows (replace pill tags) */
+.tag{display:inline-flex;align-items:center;gap:14px;padding:0;border:0;background:none;border-radius:0;font:700 16px/1.2 Mont;letter-spacing:.1px;text-transform:none;color:#BFEFFF}
+.tag:before,.center .tag:after{content:"";flex:none;width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.center .tag:after{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.tag i{display:none}
+.story .seg{font:700 15px Mont;letter-spacing:0;text-transform:none;color:#BFEFFF}
+.story .row span{font:800 14px Mont;letter-spacing:0;text-transform:none}
+.cfg label{font:700 16px Mont;letter-spacing:0;text-transform:none;color:#fff}
+.foot h4{font:800 16px Mont;letter-spacing:0;text-transform:none}
+.card .badge{font:800 12px Mont;letter-spacing:.2px;padding:6px 13px}
 </style>
 </head>
 <body>
@@ -549,7 +560,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section class="hero" id="inicio">
  <div class="wrap">
   <div>
-   <span class="tag rv"><i></i>Agência digital · Rondonópolis-MT</span>
+   <span class="tag rv">Agência digital · Rondonópolis-MT</span>
    <h1 class="H rv d1">Tecnologia que <span class="l2 cy glow">trabalha por você.</span></h1>
    <p class="lead rv d2">Sites, sistemas e gestão de redes sociais para a sua empresa <b>vender mais e trabalhar menos</b>. Tudo num lugar só, com atendimento direto.</p>
    <p class="lead rv d2" style="margin-top:14px;font:900 clamp(19px,1.8vw,24px)/1.3 Mont">Seu negócio <span class="rot" aria-live="off"><span class="on">vendendo 24h.</span><span>aparecendo mais.</span><span>organizado.</span><span>no automático.</span></span></p>
@@ -583,13 +594,13 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="servicos">
  <div class="wrap">
   <div class="sec-head">
-   <span class="tag rv"><i></i>O que a gente faz</span>
+   <span class="tag rv">O que a gente faz</span>
    <h2 class="H rv d1">Tudo que seu negócio precisa <span class="cy glow">no digital</span></h2>
    <p class="rv d2">Chega de contratar cinco fornecedores diferentes. Aqui é um parceiro só cuidando do site, do sistema e das redes sociais da sua empresa.</p>
   </div>
   <div class="grid3">
    <article class="card feat rv">
-    <span class="n">01</span><span class="badge">CARRO-CHEFE</span>
+    <span class="n">01</span><span class="badge">Carro-chefe</span>
     <div class="ico"><svg><use href="#s-sys"/></svg></div>
     <h3>Sistemas sob medida</h3>
     <p>Catálogo online, pedidos direto no WhatsApp e controle do seu negócio, com mensalidade acessível.</p>
@@ -644,7 +655,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="diferenca">
  <div class="wrap">
   <div class="sec-head center" style="text-align:center">
-   <span class="tag rv"><i></i>A diferença</span>
+   <span class="tag rv">A diferença</span>
    <h2 class="H rv d1">Seu negócio <span class="cy glow">antes e depois</span></h2>
    <p class="rv d2">O improviso custa caro: pedido perdido, cliente sem resposta e marca sem aparecer. Olha o que muda.</p>
   </div>
@@ -694,7 +705,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <div class="jmini" aria-hidden="true"><img src="assets/04-apontando.webp" alt="" width="746" height="1093" loading="lazy"></div>
   </div>
   <div>
-   <span class="tag rv"><i></i>Sistemas com mensalidade</span>
+   <span class="tag rv">Sistemas com mensalidade</span>
    <h2 class="H rv d1">Seu pedido chega <span class="cy glow">pronto</span> no WhatsApp</h2>
    <p class="lead rv d2">Sem catálogo em PDF desatualizado, sem pedido perdido no meio das conversas. Seu cliente escolhe, monta o carrinho e o pedido chega organizado pra você.</p>
    <span class="try rv d2">Teste aí: toque no + do celular ao lado</span>
@@ -713,7 +724,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="redes">
  <div class="wrap split">
   <div>
-   <span class="tag rv"><i></i>Agência de marketing</span>
+   <span class="tag rv">Agência de marketing</span>
    <h2 class="H rv d1">Gestão de <span class="cy glow">redes sociais</span></h2>
    <p class="lead rv d2">A gente cuida da sua marca do conteúdo ao resultado: coloca seu público em movimento, apresenta bem o seu negócio e faz mais clientes chegarem até você.</p>
    <ul class="checks">
@@ -756,7 +767,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    </div>
   </div>
   <div>
-   <span class="tag rv"><i></i>Produção audiovisual</span>
+   <span class="tag rv">Produção audiovisual</span>
    <h2 class="H rv d1">Sua empresa <span class="cy glow">bem filmada</span></h2>
    <p class="lead rv d2">A gente vai até você, grava sua empresa, seus produtos e seu trabalho, e <b>entrega tudo editado</b>, pronto pra postar e anunciar.</p>
    <ul class="checks">
@@ -774,7 +785,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="como">
  <div class="wrap">
   <div class="sec-head center" style="text-align:center">
-   <span class="tag rv"><i></i>Como funciona</span>
+   <span class="tag rv">Como funciona</span>
    <h2 class="H rv d1">Simples, do jeito que <span class="cy glow">tem que ser</span></h2>
    <p class="rv d2">Você não precisa entender de tecnologia. A gente explica tudo sem complicação.</p>
   </div>
@@ -791,7 +802,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="historias">
  <div class="wrap">
   <div class="sec-head">
-   <span class="tag rv"><i></i>Histórias reais</span>
+   <span class="tag rv">Histórias reais</span>
    <h2 class="H rv d1">Quem já trabalha <span class="cy glow">com a gente</span></h2>
    <p class="rv d2">Clientes que trocaram o improviso por um sistema próprio, e hoje pagam mensalidade por ele.</p>
   </div>
@@ -819,7 +830,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="pra-quem">
  <div class="wrap">
   <div class="sec-head center" style="text-align:center">
-   <span class="tag rv"><i></i>Pra quem é</span>
+   <span class="tag rv">Pra quem é</span>
    <h2 class="H rv d1">Se você vende, <span class="cy glow">a gente automatiza</span></h2>
    <p class="rv d2">Esses são só alguns exemplos. Não achou o seu? A gente atende também.</p>
   </div>
@@ -834,7 +845,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
  <div class="wrap about">
   <div class="art rv" aria-hidden="true"><div class="gw"><img src="assets/08-bracos-cruzados.webp" alt="" width="629" height="1278" loading="lazy"></div></div>
   <div>
-   <span class="tag rv"><i></i>Quem somos</span>
+   <span class="tag rv">Quem somos</span>
    <h2 class="H rv d1" style="font-size:clamp(48px,6.5vw,86px);margin:18px 0 22px">Uma agência digital <span class="cy glow">feita pro seu negócio</span></h2>
    <p class="lead rv d2" style="color:#D7E2FF;font-size:18px">A Jottas Digital nasceu em <b>Rondonópolis-MT</b> pra levar tecnologia de verdade ao pequeno e médio negócio. Nossa missão é automatizar o que dá trabalho, pra você focar no que realmente importa: <b class="cy">vender.</b></p>
    <p class="rv d2" style="color:var(--muted);margin-top:16px">E esse aí é o <b>Jotinha</b>, nosso mascote. Você vai ver ele bastante nas nossas redes.</p>
@@ -852,7 +863,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="monte">
  <div class="wrap">
   <div class="sec-head">
-   <span class="tag rv"><i></i>Monte sua solução</span>
+   <span class="tag rv">Monte sua solução</span>
    <h2 class="H rv d1">Do que seu negócio <span class="cy glow">precisa hoje?</span></h2>
    <p class="rv d2">Marque o que te interessa, conta qual é o seu negócio e manda direto no nosso WhatsApp. Sem compromisso.</p>
   </div>
@@ -882,7 +893,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 <section id="faq">
  <div class="wrap">
   <div class="sec-head center" style="text-align:center">
-   <span class="tag rv"><i></i>Dúvidas</span>
+   <span class="tag rv">Dúvidas</span>
    <h2 class="H rv d1">Perguntas <span class="cy glow">frequentes</span></h2>
   </div>
   <div class="faq">
