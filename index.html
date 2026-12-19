@@ -469,6 +469,9 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 .card:hover .ico{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;box-shadow:0 0 34px rgba(34,200,255,.55)}
 .card:hover .ico svg{color:#fff}
 .card:hover .n{-webkit-text-stroke-color:var(--cyan);text-shadow:0 0 18px rgba(34,200,255,.5)}
+
+/* after the reveal, cards follow the mouse right away */
+.card.ready{transition:transform .18s ease-out,border-color .35s,box-shadow .35s;transition-delay:0s}
 </style>
 </head>
 <body>
@@ -938,7 +941,7 @@ bg.addEventListener('click',()=>{const o=mn.classList.toggle('op');bg.setAttribu
 mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('op');bg.setAttribute('aria-expanded',false)}));
 
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('card'))setTimeout(()=>e.target.classList.add('ready'),1300);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // card spotlight
