@@ -1586,7 +1586,7 @@ document.querySelectorAll('.hero-art .chip').forEach(c=>{const n=c.querySelector
  /* ---------- dashboard ---------- */
  const DD=[{rev:4280,dl:12,ped:37,x:['8h','11h','14h','17h','20h'],v:[2,5,9,6,8,12,7,10,13,9,11],top:[['Coca-Cola 2L',48],['Água Crystal 500ml',41],['Heineken 600ml',27]],tl:'hoje'},
   {rev:28940,dl:9,ped:246,x:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],v:[5,6,5,8,7,9,8,12,11,14,9],top:[['Coca-Cola 2L',312],['Heineken 600ml',254],['Água Crystal 500ml',198]],tl:'na semana'},
-  {rev:118300,dl:18,ped:1012,x:['Sem 1','Sem 2','Sem 3','Sem 4'],v:[4,6,5,7,9,8,10,9,12,13,15],top:[['Coca-Cola 2L',1284],['Água Crystal 500ml',1102],['Amstel lata 350ml',846]],tl:'no mês'}];
+  {rev:118300,dl:18,ped:1012,x:['Sem 1','Sem 2','Sem 3','Sem 4'],v:[4,6,5,7,9,8,10,9,12,13,15],top:[['Coca-Cola 2L',1284],['Água Crystal 500ml',1102],['Brahma Duplo Malte 269ml',846]],tl:'no mês'}];
  const dash={cur:{rev:0,ped:0,tk:0},init(){this.show(0)},
   path(v){const mx=Math.max(...v),mn=Math.min(...v)-1,W=260,H=64,st=W/(v.length-1);const pts=v.map((y,i)=>[i*st,H-4-((y-mn)/(mx-mn))*(H-12)]);
    let d=`M${pts[0][0]},${pts[0][1].toFixed(1)}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1},${y1.toFixed(1)}`}return [d,d+` L${W},${H} L0,${H} Z`]},
@@ -1666,11 +1666,11 @@ document.querySelectorAll('.hero-art .chip').forEach(c=>{const n=c.querySelector
 
  /* ---------- clientes ---------- */
  const cli={C:[{n:'Marcos Almeida',t:'f',l:'há 3 dias',c:23,v:4380,b:[['6x Heineken 600ml','R$ 83,94'],['12x Água Crystal 500ml','R$ 35,88'],['2x Coca-Cola 2L','R$ 25,98']]},
-   {n:'Júlia Ramos',t:'f',l:'há 1 semana',c:17,v:2915,b:[['12x Amstel lata 350ml','R$ 57,48'],['4x Água Crystal com gás','R$ 13,96']]},
-   {n:'Pedro Henrique',t:'n',l:'ontem',c:1,v:129,b:[['24x Brahma Duplo Malte 269ml','R$ 90,96'],['2x Guaraná Antarctica 2L','R$ 19,98']]},
-   {n:'Fernanda Costa',t:'s',l:'há 2 meses',c:9,v:1240,b:[['3x Guaraná Antarctica 2L','R$ 29,97'],['4x Água Crystal 500ml','R$ 11,96']]},
+   {n:'Júlia Ramos',t:'f',l:'há 1 semana',c:17,v:2915,b:[['12x Brahma Duplo Malte 269ml','R$ 45,48'],['4x Água Crystal com gás','R$ 13,96']]},
+   {n:'Pedro Henrique',t:'n',l:'ontem',c:1,v:129,b:[['24x Brahma Duplo Malte 269ml','R$ 90,96'],['2x Coca-Cola 2L','R$ 25,98']]},
+   {n:'Fernanda Costa',t:'s',l:'há 2 meses',c:9,v:1240,b:[['6x Coca-Cola lata 350ml','R$ 29,94'],['4x Água Crystal 500ml','R$ 11,96']]},
    {n:'Lucas Martins',t:'f',l:'há 5 dias',c:31,v:6120,b:[['12x Heineken 600ml','R$ 167,88'],['6x Coca-Cola lata 350ml','R$ 29,94']]},
-   {n:'Beatriz Lopes',t:'n',l:'há 2 dias',c:2,v:186,b:[['2x Água Crystal 1,5L','R$ 9,98']]}],q:'',
+   {n:'Beatriz Lopes',t:'n',l:'há 2 dias',c:2,v:186,b:[['4x Água Crystal 500ml','R$ 11,96']]}],q:'',
   TG:{f:'Fiel',n:'Novo',s:'Sumido'},
   init(){this.draw()},
   draw(){const sc=scr('cli'),qq=this.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),L=this.C.map((c,i)=>[c,i]).filter(([c])=>c.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(qq));
@@ -1707,12 +1707,9 @@ document.querySelectorAll('.hero-art .chip').forEach(c=>{const n=c.querySelector
  const P=[
   {n:'Água Crystal sem gás 500ml',p:2.99,c:'agua',img:'crystal-500'},
   {n:'Água Crystal com gás 500ml',p:3.49,c:'agua',img:'crystal-gas',t:'new'},
-  {n:'Água Crystal sem gás 1,5L',p:4.99,o:5.99,c:'agua',img:'crystal-15',t:'promo'},
   {n:'Coca-Cola Original 2L',p:12.99,o:14.49,c:'refri',img:'coca-2l',t:'promo'},
   {n:'Coca-Cola Original lata 350ml',p:4.99,c:'refri',img:'coca-lata'},
-  {n:'Guaraná Antarctica 2L',p:9.99,c:'refri',img:'guarana-2l'},
   {n:'Heineken garrafa 600ml',p:13.99,c:'cerveja',img:'heineken-600'},
-  {n:'Amstel lata 350ml',p:4.79,o:5.49,c:'cerveja',img:'amstel-lata',t:'promo'},
   {n:'Brahma Duplo Malte lata 269ml',p:3.79,c:'cerveja',img:'brahma-dm',t:'new'}];
  const q=P.map(()=>0);let f='all',user=false;
  const $=c=>ph.querySelector(c),list=$('.ap-list'),cart=$('.ap-cart'),bar=$('.ap-bar'),cbtn=$('.ap-cartbtn'),msgs=$('.ap-msgs'),send=$('.ap-send'),nw=$('.ap-new');
@@ -1743,7 +1740,7 @@ document.querySelectorAll('.hero-art .chip').forEach(c=>{const n=c.querySelector
   setTimeout(()=>{st.textContent='digitando...';const ty=add('in','<span class="ap-typing"><span></span><span></span><span></span></span>');ty.style.padding='0';
    setTimeout(()=>{ty.remove();st.textContent='online';const r=add('in','');r.textContent='Pedido recebido! Já estamos separando tudo pra você. É pra entrega ou retirada? E a forma de pagamento: Pix, cartão ou dinheiro?';const t2=document.createElement('time');t2.textContent=hm;r.appendChild(t2);nw.classList.add('on')},1600)},1300)}
  drawList();upd();
- const dio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;dio.disconnect();[3,7,3].forEach((k,j)=>setTimeout(()=>{if(!user)change(k,1)},900+j*750))},{threshold:.5});dio.observe(ph)})();
+ const dio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;dio.disconnect();[2,4,2].forEach((k,j)=>setTimeout(()=>{if(!user)change(k,1)},900+j*750))},{threshold:.5});dio.observe(ph)})();
 // viewfinder
 (()=>{const vf=document.getElementById('vf');if(!vf)return;const tc=document.getElementById('tc'),lab=document.getElementById('vfm'),bt=[...vf.querySelectorAll('.modes button')];let sec=0,auto=true;
  setInterval(()=>{sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec/60)%60).padStart(2,'0'),s2=String(sec%60).padStart(2,'0');tc.textContent=`${h}:${m}:${s2}`},1000);
