@@ -472,6 +472,16 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 
 /* after the reveal, cards follow the mouse right away */
 .card.ready{transition:transform .18s ease-out,border-color .35s,box-shadow .35s;transition-delay:0s}
+
+/* service icons v3 */
+.card .ico{position:relative;width:72px;height:72px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(160deg,#122a6e,#0a1640) padding-box,linear-gradient(135deg,#7FE3FF,#22C8FF 40%,#1E5BFF) border-box;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 26px rgba(34,200,255,.28),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card .ico svg{width:46px;height:46px;filter:drop-shadow(0 0 6px rgba(34,200,255,.55));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.card .ico:after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 5s ease-in-out infinite}
+.card:nth-child(2) .ico:after{animation-delay:.8s}.card:nth-child(3) .ico:after{animation-delay:1.6s}.card:nth-child(4) .ico:after{animation-delay:2.4s}.card:nth-child(5) .ico:after{animation-delay:3.2s}.card:nth-child(6) .ico:after{animation-delay:4s}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.card:hover .ico{background:linear-gradient(160deg,#1a3a92,#0d1d55) padding-box,linear-gradient(135deg,#fff,#22C8FF 40%,#1E5BFF) border-box;box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 44px rgba(34,200,255,.6),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(-3px)}
+.card:hover .ico svg{transform:scale(1.12) rotate(-6deg)}
+@media (max-width:640px){.card .ico{width:62px;height:62px}.card .ico svg{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -498,6 +508,16 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
   <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 13l2 2M14.5 4.5C17 3 20 3 21 3c0 1 0 4-1.5 6.5L13 16l-5-5z"/><circle cx="15.5" cy="8.5" r="1.5"/></g></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></g></symbol>
+
+  <linearGradient id="gis" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#E6FBFF"/><stop offset=".5" stop-color="#22C8FF"/><stop offset="1" stop-color="#3D7BFF"/></linearGradient>
+  <linearGradient id="gif" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#22C8FF" stop-opacity=".42"/><stop offset="1" stop-color="#1E5BFF" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="gib" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="23" y2="23"><stop offset="0" stop-color="#22C8FF"/><stop offset="1" stop-color="#1E5BFF"/></linearGradient>
+  <symbol id="s-sys" viewBox="0 0 24 24"><rect x="3.5" y="2" width="12" height="20" rx="2.6" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#22C8FF"><rect x="6" y="5.5" width="3" height="3" rx=".7"/><rect x="10" y="5.5" width="3" height="3" rx=".7" opacity=".6"/><rect x="6" y="10" width="3" height="3" rx=".7" opacity=".6"/><rect x="10" y="10" width="3" height="3" rx=".7"/></g><path d="M8 18.5h3" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.6" cy="17.4" r="4.6" fill="url(#gib)"/><path d="M15.6 17.5l1.4 1.4 2.7-2.9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-site" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="15" rx="2.6" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 7.6h20" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#22C8FF"><circle cx="4.6" cy="5.6" r=".7"/><circle cx="6.8" cy="5.6" r=".7" opacity=".6"/><circle cx="9" cy="5.6" r=".7" opacity=".35"/></g><rect x="5" y="10.2" width="6" height="5" rx="1" fill="#22C8FF" opacity=".55"/><path d="M13.5 11h4.5M13.5 14h2.5" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.2 14.6l6.3 2.4-2.8 1.1-1.1 2.8z" fill="url(#gib)" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="s-social" viewBox="0 0 24 24"><path d="M21 11.3a8.7 8.7 0 0 1-12.8 7.6L3 20.6l1.7-4.8A8.7 8.7 0 1 1 21 11.3z" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 15.7s-3.9-2.3-3.9-5a2.1 2.1 0 0 1 3.9-1.2 2.1 2.1 0 0 1 3.9 1.2c0 2.7-3.9 5-3.9 5z" fill="url(#gib)" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="s-cam" viewBox="0 0 24 24"><rect x="1.8" y="6.5" width="14.2" height="11.5" rx="2.6" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12.3" r="3" fill="none" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12.3" r="1.1" fill="#22C8FF"/><path d="M16 10.6l5.2-3v9.4l-5.2-3" fill="url(#gib)" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><circle cx="13.4" cy="9" r="1.1" fill="#FF4A5E"/></symbol>
+  <symbol id="s-ads" viewBox="0 0 24 24"><circle cx="10.5" cy="13.5" r="8.3" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="13.5" r="4.6" fill="none" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="13.5" r="1.6" fill="#22C8FF"/><path d="M10.5 13.5l9-9" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.6 4.4l2.9-2.4.4 2.6 2.6.4-2.4 2.9-3-.4z" fill="url(#gib)" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol>
+  <symbol id="s-ai" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.8" fill="url(#gif)" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3" stroke="url(#gis)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.9 7.8L9.5 12.5h2.7l-.8 3.7 3.4-4.7h-2.7z" fill="url(#gib)" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol>
  </defs>
 </svg>
 
@@ -567,42 +587,42 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
   <div class="grid3">
    <article class="card feat rv">
     <span class="n">01</span><span class="badge">CARRO-CHEFE</span>
-    <div class="ico"><svg><use href="#i-sys"/></svg></div>
+    <div class="ico"><svg><use href="#s-sys"/></svg></div>
     <h3>Sistemas sob medida</h3>
     <p>Catálogo online, pedidos direto no WhatsApp e controle do seu negócio, com mensalidade acessível.</p>
     <ul><li>Catálogo por categoria e marca</li><li>Carrinho e pedido pronto no WhatsApp</li><li>Estoque, pedidos e relatórios</li></ul>
    </article>
    <article class="card rv d1">
     <span class="n">02</span>
-    <div class="ico"><svg><use href="#i-site"/></svg></div>
+    <div class="ico"><svg><use href="#s-site"/></svg></div>
     <h3>Sites profissionais</h3>
     <p>Seu negócio aberto 24 horas, aparecendo no Google e passando confiança pra quem te encontra.</p>
     <ul><li>Rápido e bonito no celular</li><li>Botão direto pro WhatsApp</li><li>Hospedagem e manutenção na mensalidade</li></ul>
    </article>
    <article class="card rv d2">
     <span class="n">03</span>
-    <div class="ico"><svg><use href="#i-social"/></svg></div>
+    <div class="ico"><svg><use href="#s-social"/></svg></div>
     <h3>Gestão de redes sociais</h3>
     <p>Conteúdo com estratégia, cronograma de postagens e perfil bem cuidado. Suas redes vendendo por você.</p>
     <ul><li>Cronograma de postagens</li><li>Conteúdo que engaja</li><li>Perfil completo, do visual à bio</li></ul>
    </article>
    <article class="card rv">
     <span class="n">04</span>
-    <div class="ico"><svg><use href="#i-cam"/></svg></div>
+    <div class="ico"><svg><use href="#s-cam"/></svg></div>
     <h3>Filmagens / fotos profissionais e aéreas</h3>
     <p>Gravamos sua empresa, seus produtos e seu trabalho, e entregamos tudo editado.</p>
     <ul><li>Celular e câmera profissional</li><li>Imagens aéreas</li><li>Edição pronta pra postar</li></ul>
    </article>
    <article class="card rv d1">
     <span class="n">05</span>
-    <div class="ico"><svg><use href="#i-ads"/></svg></div>
+    <div class="ico"><svg><use href="#s-ads"/></svg></div>
     <h3>Tráfego pago</h3>
     <p>Anúncios no Instagram e no Facebook pra quem realmente pode comprar de você.</p>
     <ul><li>Público certo, na sua região</li><li>Mais alcance pro seu perfil</li><li>Mais clientes chamando</li></ul>
    </article>
    <article class="card rv d2">
     <span class="n">06</span>
-    <div class="ico"><svg><use href="#i-ai"/></svg></div>
+    <div class="ico"><svg><use href="#s-ai"/></svg></div>
     <h3>Automação e IA</h3>
     <p>Tecnologia trabalhando no seu lugar: menos tarefa repetida, menos erro e mais tempo pra vender.</p>
     <ul><li>Processos sem papel nem caderno</li><li>Pedidos organizados</li><li>Tudo integrado</li></ul>
