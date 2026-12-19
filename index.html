@@ -572,6 +572,23 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 .ap-th img{width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .ap-th i{z-index:1}
 .ap-tabs{overflow-x:auto;scrollbar-width:none}.ap-tabs::-webkit-scrollbar{display:none}.ap-tabs button{flex:none}
+
+.card .fts{gap:2px;margin-top:20px;position:relative;z-index:1}
+.card .fts li{display:block}.card .fts li:before{display:none}
+.ft{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:9px 0;font:800 14px/1.35 Mont;color:#D7E2FF;border-bottom:1px solid rgba(34,200,255,.12);transition:color .25s}
+.ft:before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.ft i{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(34,200,255,.45);position:relative;transition:transform .35s,background .25s}
+.ft i:before,.ft i:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.6px;background:var(--cyan);transform:translate(-50%,-50%)}
+.ft i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+.ft:hover{color:#fff}.ft:hover i{background:rgba(34,200,255,.15)}
+.ft:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.ft[aria-expanded=true]{color:#fff}.ft[aria-expanded=true] i{transform:rotate(180deg);background:rgba(34,200,255,.18)}.ft[aria-expanded=true] i:after{transform:translate(-50%,-50%) rotate(0)}
+.fx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.fx>p{overflow:hidden;font-weight:600;font-size:14.5px!important;line-height:1.55;color:var(--muted);padding-left:17px}
+.ft[aria-expanded=true]+.fx{grid-template-rows:1fr}.ft[aria-expanded=true]+.fx>p{padding-top:6px;padding-bottom:10px}
+.card .fts li:last-child .ft{border-bottom:0}
+.fts-hint{margin-top:14px;font-size:13px;color:rgba(191,239,255,.6)}
+@media (prefers-reduced-motion:reduce){.fx,.ft i,.ft i:after{transition:none}}
 </style>
 </head>
 <body>
@@ -679,45 +696,46 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
     <span class="n">01</span><span class="badge">Carro-chefe</span>
     <div class="ico"><svg><use href="#s-sys"/></svg></div>
     <h3>Sistemas sob medida</h3>
-    <p>Catálogo online, pedidos direto no WhatsApp e controle do seu negócio, com mensalidade acessível.</p>
-    <ul><li>Catálogo por categoria e marca</li><li>Carrinho e pedido pronto no WhatsApp</li><li>Estoque, pedidos e relatórios</li></ul>
+    <p>Do catálogo online ao sistema completo de gestão. Se a sua empresa precisa de um sistema, a gente desenvolve, com mensalidade acessível.</p>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Catálogo digital sempre atualizado<i aria-hidden="true"></i></button><div class="fx"><p>Seus produtos ou serviços com foto, preço e disponibilidade, atualizados na hora. O cliente monta o pedido e ele chega pronto no seu WhatsApp.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Dashboard e relatórios<i aria-hidden="true"></i></button><div class="fx"><p>Vendas, pedidos, estoque e financeiro num painel só, em tempo real. Você vê o que está dando resultado e decide com números, não no achismo.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Controle de funcionários e acessos<i aria-hidden="true"></i></button><div class="fx"><p>Cada funcionário com seu login e só vê o que precisa. Você sabe quem fez o quê e quando, sem depender de caderno ou planilha.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Segurança dos seus dados<i aria-hidden="true"></i></button><div class="fx"><p>Acesso com senha, permissões por usuário e cópias de segurança automáticas. As informações da sua empresa protegidas e sempre disponíveis.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Qualquer sistema que seu negócio precisar<i aria-hidden="true"></i></button><div class="fx"><p>Agenda, estoque, ordens de serviço, financeiro, cadastro de clientes… A gente entende como sua empresa funciona e cria o sistema do seu jeito.</p></div></li></ul>
    </article>
    <article class="card rv d1">
     <span class="n">02</span>
     <div class="ico"><svg><use href="#s-site"/></svg></div>
     <h3>Sites profissionais</h3>
     <p>Seu negócio aberto 24 horas, aparecendo no Google e passando confiança pra quem te encontra.</p>
-    <ul><li>Rápido e bonito no celular</li><li>Botão direto pro WhatsApp</li><li>Hospedagem e manutenção na mensalidade</li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Rápido e bonito no celular<i aria-hidden="true"></i></button><div class="fx"><p>A maioria dos seus clientes vai te achar pelo celular. Site lento ou torto faz a pessoa desistir em segundos, e ela vai pro concorrente.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Aparece no Google<i aria-hidden="true"></i></button><div class="fx"><p>Seu site é preparado pra ser encontrado quando alguém da sua região pesquisa pelo que você vende.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Botão direto pro WhatsApp<i aria-hidden="true"></i></button><div class="fx"><p>Quem gostou do que viu fala com você na hora, com um toque. Sem formulário, sem espera.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Hospedagem e manutenção na mensalidade<i aria-hidden="true"></i></button><div class="fx"><p>Você não precisa entender de domínio, servidor nem atualização. A gente cuida de tudo e o site fica sempre no ar.</p></div></li></ul>
    </article>
    <article class="card rv d2">
     <span class="n">03</span>
     <div class="ico"><svg><use href="#s-social"/></svg></div>
     <h3>Gestão de redes sociais</h3>
     <p>Conteúdo com estratégia, cronograma de postagens e perfil bem cuidado. Suas redes vendendo por você.</p>
-    <ul><li>Cronograma de postagens</li><li>Conteúdo que engaja</li><li>Perfil completo, do visual à bio</li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Cronograma de postagens<i aria-hidden="true"></i></button><div class="fx"><p>Suas redes sociais com frequência e planejamento, sem sumir por semanas. Constância é o que faz o perfil crescer.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Conteúdo que engaja<i aria-hidden="true"></i></button><div class="fx"><p>Posts, carrosséis e vídeos pensados pro seu público, que geram comentário, compartilhamento e cliente chamando.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Perfil completo, do visual à bio<i aria-hidden="true"></i></button><div class="fx"><p>Foto, bio, destaques e identidade visual alinhados, pra quem chega no seu perfil confiar e querer comprar.</p></div></li></ul>
    </article>
    <article class="card rv">
     <span class="n">04</span>
     <div class="ico"><svg><use href="#s-cam"/></svg></div>
     <h3>Filmagens / fotos profissionais e aéreas</h3>
     <p>Gravamos sua empresa, seus produtos e seu trabalho, e entregamos tudo editado.</p>
-    <ul><li>Celular e câmera profissional</li><li>Imagens aéreas</li><li>Edição pronta pra postar</li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Celular e câmera profissional<i aria-hidden="true"></i></button><div class="fx"><p>Usamos o equipamento certo pra cada situação, com qualidade de produção profissional.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Imagens aéreas<i aria-hidden="true"></i></button><div class="fx"><p>Fotos e vídeos do alto que mostram sua empresa, obra ou propriedade de um jeito que impressiona.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Sua empresa, seus produtos e seu trabalho<i aria-hidden="true"></i></button><div class="fx"><p>Vamos até você e gravamos o seu dia a dia, sua equipe, seus produtos e serviços.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Edição pronta pra postar<i aria-hidden="true"></i></button><div class="fx"><p>Você recebe tudo editado, no formato certo pra cada rede social. É só publicar.</p></div></li></ul>
    </article>
    <article class="card rv d1">
     <span class="n">05</span>
     <div class="ico"><svg><use href="#s-ads"/></svg></div>
     <h3>Tráfego pago</h3>
     <p>Anúncios no Instagram e no Facebook pra quem realmente pode comprar de você.</p>
-    <ul><li>Público certo, na sua região</li><li>Mais alcance pro seu perfil</li><li>Mais clientes chamando</li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Público certo, na sua região<i aria-hidden="true"></i></button><div class="fx"><p>Anúncios mostrados pra quem tem o perfil do seu cliente e está perto de você, sem desperdiçar dinheiro.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Mais alcance pro seu perfil<i aria-hidden="true"></i></button><div class="fx"><p>Seu conteúdo chegando em muito mais gente do que só os seus seguidores.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Mais clientes chamando<i aria-hidden="true"></i></button><div class="fx"><p>Campanhas pensadas pra gerar mensagem no WhatsApp e venda, acompanhadas de perto.</p></div></li></ul>
    </article>
    <article class="card rv d2">
     <span class="n">06</span>
     <div class="ico"><svg><use href="#s-ai"/></svg></div>
     <h3>Automação e IA</h3>
     <p>Tecnologia trabalhando no seu lugar: menos tarefa repetida, menos erro e mais tempo pra vender.</p>
-    <ul><li>Processos sem papel nem caderno</li><li>Pedidos organizados</li><li>Tudo integrado</li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Processos sem papel nem caderno<i aria-hidden="true"></i></button><div class="fx"><p>Tarefas do dia a dia feitas no digital, com menos retrabalho e menos coisa esquecida.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Atendimento automático<i aria-hidden="true"></i></button><div class="fx"><p>Respostas rápidas pros clientes a qualquer hora, mesmo quando você está ocupado.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Tudo integrado<i aria-hidden="true"></i></button><div class="fx"><p>Site, sistema, redes sociais e WhatsApp conversando entre si, sem você precisar copiar informação de um lugar pro outro.</p></div></li></ul>
    </article>
   </div>
+  <p class="fts-hint center rv">Toque em cada item pra ver como ele ajuda o seu negócio.</p>
   <div class="nums">
    <div class="rv"><b data-n="6">6</b><span>serviços num lugar só</span></div>
    <div class="rv d1"><b data-n="1">1</b><span>parceiro cuidando de tudo</span></div>
@@ -795,9 +813,9 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <p class="lead rv d2">Sem catálogo em PDF desatualizado, sem pedido perdido no meio das conversas. Seu cliente escolhe, monta o carrinho e o pedido chega organizado pra você.</p>
    <span class="try rv d2">Teste aí: monte um pedido no celular e envie</span>
    <ul class="checks">
-    <li class="rv"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Catálogo sempre atualizado<small>Produtos por categoria e marca, com foto e preço.</small></div></li>
+    <li class="rv"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Catálogo sempre atualizado<small>Produtos ou serviços com foto, preço e disponibilidade, mudando na hora.</small></div></li>
     <li class="rv d1"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Pedido com resumo no WhatsApp<small>Nada de "quero esse", "tem mais desse?".</small></div></li>
-    <li class="rv d2"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Controle por trás<small>Estoque, pedidos, relatórios e usuários, quando você precisar.</small></div></li>
+    <li class="rv d2"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Dashboard, relatórios e segurança<small>Vendas e estoque em tempo real, login por funcionário e controle de quem acessa o quê.</small></div></li>
     <li class="rv d3"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Mensalidade acessível<small>Sem investimento alto pra começar. Sistema próprio não é só pra empresa grande.</small></div></li>
    </ul>
    <a class="btn btn-wa rv d4" href="https://wa.me/5566999078897?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20sistema%20de%20cat%C3%A1logo%20e%20pedidos." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero um sistema assim</a>
@@ -1086,6 +1104,8 @@ if(FINE&&!RM){const cur=document.getElementById('cur');addEventListener('pointer
 // counters
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,suf=el.dataset.s||'';if(RM){el.textContent=n+suf;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 document.querySelectorAll('.nums b').forEach(b=>cio.observe(b));
+// card features accordion
+document.querySelectorAll('.fts').forEach(u=>u.addEventListener('click',e=>{const b=e.target.closest('.ft');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';u.querySelectorAll('.ft').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!o))}));
 // interactive catalog (mini app)
 (()=>{const ph=document.getElementById('demo');if(!ph)return;
  const P=[
