@@ -568,8 +568,8 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 .ap-t em{white-space:nowrap}.ap-bar-l{white-space:nowrap}
 @media (max-width:640px){.phone.app{width:min(320px,88vw);height:600px}.ap-th{width:44px;height:44px}.ap-t{font-size:12px}.ap-t s{display:block;margin:2px 0 0}.ap-bar{font-size:12.5px;padding-left:14px}}
 
-.ap-th{background:#0b1638;overflow:visible}
-.ap-th img{width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ap-th{background:radial-gradient(circle at 50% 35%,#fff,#dfe8fb);overflow:visible;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 4px 14px rgba(0,0,0,.3)}
+.ap-th img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 .ap-th i{z-index:1}
 .ap-tabs{overflow-x:auto;scrollbar-width:none}.ap-tabs::-webkit-scrollbar{display:none}.ap-tabs button{flex:none}
 
@@ -828,6 +828,9 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
  .sys-hint{margin-top:6px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.sys-copy.on{animation:none}.mx-spark path{transition:none}}
+
+.bigword{font-size:clamp(60px,calc((min(100vw,1240px) - 64px) / 4.95),250px)}
+@media (max-width:640px){.bigword{font-size:17.5vw}}
 </style>
 </head>
 <body>
@@ -1272,7 +1275,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <h2 class="H rv d1">Sua empresa <span class="cy glow">bem filmada</span></h2>
    <p class="lead rv d2">A gente vai até você, grava sua empresa, seus produtos e seu trabalho, e <b>entrega tudo editado</b>, pronto pra postar e anunciar.</p>
    <ul class="checks">
-    <li class="rv"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Filmagens profissionais<small>No celular e na câmera, com luz e enquadramento certos.</small></div></li>
+    <li class="rv"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Filmagens profissionais<small>Equipamento profissional, luz e enquadramento caprichados. Qualidade que valoriza sua marca.</small></div></li>
     <li class="rv d1"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Fotos profissionais<small>Produto, equipe e espaço do jeito que vendem.</small></div></li>
     <li class="rv d2"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Filmagens / fotos aéreas<small>Mostram o tamanho e a localização do seu negócio lá de cima.</small></div></li>
     <li class="rv d3"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Edição completa<small>Cortes, legendas, trilha e cor. É só postar.</small></div></li>
@@ -1401,6 +1404,8 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <details class="rv"><summary>Sistema não é caro e complicado demais pro meu negócio?</summary><p>Não. A gente trabalha com mensalidade acessível, então você não precisa de um investimento alto pra começar. E o sistema é feito pro seu tamanho: simples de usar no dia a dia, sem complicação.</p></details>
    <details class="rv d1"><summary>Vocês atendem fora de Rondonópolis?</summary><p>Sim. Sites, sistemas e gestão de redes sociais atendem todo o Brasil, online. As filmagens e fotos (incluindo as aéreas) são feitas em Rondonópolis e região.</p></details>
    <details class="rv d2"><summary>Quanto custa?</summary><p>Depende do que o seu negócio precisa. Chama a gente no WhatsApp, conta como funciona hoje e a gente monta uma proposta sob medida.</p></details>
+   <details class="rv d1"><summary>Vocês fazem qualquer tipo de sistema?</summary><p>Sim. Catálogo com pedido no WhatsApp é o nosso carro-chefe, mas a gente desenvolve o sistema que o seu negócio precisar: dashboard e relatórios, controle de funcionários e acessos, estoque, financeiro, agendamentos, ordens de serviço, cadastro de clientes e o que mais você imaginar.</p></details>
+   <details class="rv d2"><summary>Em quanto tempo fica pronto?</summary><p>Depende do tamanho do projeto. Um site ou catálogo costuma ficar pronto em poucos dias; sistemas maiores, a gente combina um prazo junto com você, e você acompanha cada etapa.</p></details>
    <details class="rv d3"><summary>Posso contratar só um serviço?</summary><p>Pode. Você contrata só o site, só o sistema ou só as redes sociais. E, se quiser, junta tudo num pacote com um parceiro só.</p></details>
    <details class="rv d4"><summary>Vocês gravam e editam os vídeos?</summary><p>Sim. A gente grava sua empresa, seus produtos e seu trabalho, com celular, câmera e imagens aéreas, e entrega tudo editado e pronto pra postar.</p></details>
   </div>
@@ -1434,7 +1439,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    </div>
    <div>
     <h4>Serviços</h4>
-    <ul><li><a href="#sistemas">Sistemas sob medida</a></li><li><a href="#servicos">Sites profissionais</a></li><li><a href="#redes">Gestão de redes sociais</a></li><li><a href="#redes">Filmagens e fotos aéreas</a></li><li><a href="#servicos">Tráfego pago</a></li></ul>
+    <ul><li><a href="#sistemas">Sistemas sob medida</a></li><li><a href="#servicos">Sites profissionais</a></li><li><a href="#redes">Gestão de redes sociais</a></li><li><a href="#redes">Filmagens e fotos aéreas</a></li><li><a href="#servicos">Tráfego pago</a></li><li><a href="#servicos">Automação e IA</a></li></ul>
    </div>
    <div>
     <h4>Contato</h4>
@@ -1535,9 +1540,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(idx
  const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 
  /* ---------- dashboard ---------- */
- const DD=[{rev:4280,dl:12,ped:37,x:['8h','11h','14h','17h','20h'],v:[2,5,9,6,8,12,7,10,13,9,11],top:[['Pack 12 latas',48],['Água mineral 500ml',41],['Refrigerante cola 2L',27]],tl:'hoje'},
-  {rev:28940,dl:9,ped:246,x:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],v:[5,6,5,8,7,9,8,12,11,14,9],top:[['Pack 12 latas',312],['Refrigerante cola 2L',254],['Água mineral 500ml',198]],tl:'na semana'},
-  {rev:118300,dl:18,ped:1012,x:['Sem 1','Sem 2','Sem 3','Sem 4'],v:[4,6,5,7,9,8,10,9,12,13,15],top:[['Pack 12 latas',1284],['Água mineral 500ml',1102],['Chopp pilsen 1L',846]],tl:'no mês'}];
+ const DD=[{rev:4280,dl:12,ped:37,x:['8h','11h','14h','17h','20h'],v:[2,5,9,6,8,12,7,10,13,9,11],top:[['Coca-Cola 2L',48],['Água Crystal 500ml',41],['Heineken 600ml',27]],tl:'hoje'},
+  {rev:28940,dl:9,ped:246,x:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],v:[5,6,5,8,7,9,8,12,11,14,9],top:[['Coca-Cola 2L',312],['Heineken 600ml',254],['Água Crystal 500ml',198]],tl:'na semana'},
+  {rev:118300,dl:18,ped:1012,x:['Sem 1','Sem 2','Sem 3','Sem 4'],v:[4,6,5,7,9,8,10,9,12,13,15],top:[['Coca-Cola 2L',1284],['Água Crystal 500ml',1102],['Amstel lata 350ml',846]],tl:'no mês'}];
  const dash={cur:{rev:0,ped:0,tk:0},init(){this.show(0)},
   path(v){const mx=Math.max(...v),mn=Math.min(...v)-1,W=260,H=64,st=W/(v.length-1);const pts=v.map((y,i)=>[i*st,H-4-((y-mn)/(mx-mn))*(H-12)]);
    let d=`M${pts[0][0]},${pts[0][1].toFixed(1)}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1},${y1.toFixed(1)}`}return [d,d+` L${W},${H} L0,${H} Z`]},
@@ -1616,12 +1621,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(idx
    toast(scr('os'),o.s===2?`OS #${o.id} concluída. ${o.c.split(' ')[0]} foi avisado no WhatsApp`:`OS #${o.id} em andamento com ${o.r.split(' ')[0]}`)}};
 
  /* ---------- clientes ---------- */
- const cli={C:[{n:'Marcos Almeida',t:'f',l:'há 3 dias',c:23,v:4380,b:[['Pack 12 latas 350ml','R$ 49,90'],['Água mineral 1,5L','R$ 24,50'],['Refrigerante cola 2L','R$ 19,80']]},
-   {n:'Júlia Ramos',t:'f',l:'há 1 semana',c:17,v:2915,b:[['Chopp pilsen 1L','R$ 49,80'],['Água com gás 500ml','R$ 14,00']]},
-   {n:'Pedro Henrique',t:'n',l:'ontem',c:1,v:129,b:[['Pack 12 latas 350ml','R$ 99,80'],['Refrigerante limão 2L','R$ 8,90']]},
-   {n:'Fernanda Costa',t:'s',l:'há 2 meses',c:9,v:1240,b:[['Refrigerante laranja 2L','R$ 26,70'],['Água mineral 500ml','R$ 12,50']]},
-   {n:'Lucas Martins',t:'f',l:'há 5 dias',c:31,v:6120,b:[['Pack 12 latas 350ml','R$ 149,70'],['Chopp pilsen 1L','R$ 24,90']]},
-   {n:'Beatriz Lopes',t:'n',l:'há 2 dias',c:2,v:186,b:[['Água mineral 1,5L','R$ 9,80']]}],q:'',
+ const cli={C:[{n:'Marcos Almeida',t:'f',l:'há 3 dias',c:23,v:4380,b:[['6x Heineken 600ml','R$ 83,94'],['12x Água Crystal 500ml','R$ 35,88'],['2x Coca-Cola 2L','R$ 25,98']]},
+   {n:'Júlia Ramos',t:'f',l:'há 1 semana',c:17,v:2915,b:[['12x Amstel lata 350ml','R$ 57,48'],['4x Água Crystal com gás','R$ 13,96']]},
+   {n:'Pedro Henrique',t:'n',l:'ontem',c:1,v:129,b:[['24x Brahma Duplo Malte 269ml','R$ 90,96'],['2x Guaraná Antarctica 2L','R$ 19,98']]},
+   {n:'Fernanda Costa',t:'s',l:'há 2 meses',c:9,v:1240,b:[['3x Guaraná Antarctica 2L','R$ 29,97'],['4x Água Crystal 500ml','R$ 11,96']]},
+   {n:'Lucas Martins',t:'f',l:'há 5 dias',c:31,v:6120,b:[['12x Heineken 600ml','R$ 167,88'],['6x Coca-Cola lata 350ml','R$ 29,94']]},
+   {n:'Beatriz Lopes',t:'n',l:'há 2 dias',c:2,v:186,b:[['2x Água Crystal 1,5L','R$ 9,98']]}],q:'',
   TG:{f:'Fiel',n:'Novo',s:'Sumido'},
   init(){this.draw()},
   draw(){const sc=scr('cli'),qq=this.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),L=this.C.map((c,i)=>[c,i]).filter(([c])=>c.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(qq));
@@ -1656,15 +1661,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(idx
 // interactive catalog (mini app)
 (()=>{const ph=document.getElementById('demo');if(!ph)return;
  const P=[
-  {n:'Água mineral 500ml',p:2.5,c:'agua',img:'agua-500'},
-  {n:'Água com gás 500ml',p:3.5,c:'agua',img:'agua-gas',t:'new'},
-  {n:'Água mineral 1,5L',p:4.9,o:5.9,c:'agua',img:'agua-15',t:'promo'},
-  {n:'Refrigerante cola 2L',p:9.9,o:11.9,c:'refri',img:'refri-cola',t:'promo'},
-  {n:'Refrigerante laranja 2L',p:8.9,c:'refri',img:'refri-laranja'},
-  {n:'Refrigerante limão 2L',p:8.9,c:'refri',img:'refri-limao',t:'new'},
-  {n:'Cerveja long neck 330ml',p:6.9,c:'cerveja',img:'cerveja-longneck'},
-  {n:'Pack 12 latas 350ml',p:49.9,o:59.9,c:'cerveja',img:'cerveja-pack',t:'promo'},
-  {n:'Chopp pilsen 1L',p:24.9,c:'cerveja',img:'cerveja-chopp',t:'new'}];
+  {n:'Água Crystal sem gás 500ml',p:2.99,c:'agua',img:'crystal-500'},
+  {n:'Água Crystal com gás 500ml',p:3.49,c:'agua',img:'crystal-gas',t:'new'},
+  {n:'Água Crystal sem gás 1,5L',p:4.99,o:5.99,c:'agua',img:'crystal-15',t:'promo'},
+  {n:'Coca-Cola Original 2L',p:12.99,o:14.49,c:'refri',img:'coca-2l',t:'promo'},
+  {n:'Coca-Cola Original lata 350ml',p:4.99,c:'refri',img:'coca-lata'},
+  {n:'Guaraná Antarctica 2L',p:9.99,c:'refri',img:'guarana-2l'},
+  {n:'Heineken garrafa 600ml',p:13.99,c:'cerveja',img:'heineken-600'},
+  {n:'Amstel lata 350ml',p:4.79,o:5.49,c:'cerveja',img:'amstel-lata',t:'promo'},
+  {n:'Brahma Duplo Malte lata 269ml',p:3.79,c:'cerveja',img:'brahma-dm',t:'new'}];
  const q=P.map(()=>0);let f='all',user=false;
  const $=c=>ph.querySelector(c),list=$('.ap-list'),cart=$('.ap-cart'),bar=$('.ap-bar'),cbtn=$('.ap-cartbtn'),msgs=$('.ap-msgs'),send=$('.ap-send'),nw=$('.ap-new');
  const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
@@ -1676,7 +1681,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(idx
  function upd(pop){const {n,t}=totals();$('.ap-count').textContent=n;cbtn.classList.toggle('has',n>0);if(pop){cbtn.classList.remove('pop');void cbtn.offsetWidth;cbtn.classList.add('pop')}
   bar.disabled=!n;$('.ap-bar-l').textContent=n?`Ver carrinho (${n})`:'Toque no + pra montar o pedido';$('.ap-bar-r').textContent=brl(t);$('.ap-total').textContent=brl(t)}
  function refreshCtl(k){ph.querySelectorAll(`.ap-c[data-k="${k}"]`).forEach(c=>c.innerHTML=ctl(k))}
- function change(k,d){q[k]=Math.max(0,q[k]+d);refreshCtl(k);if(go.cur==='cart'&&!q[k])drawCart();upd(d>0)}
+ function change(k,d){q[k]=Math.max(0,q[k]+d);refreshCtl(k);if(go.cur==='cart')drawCart();upd(d>0)}
  function go(s){go.cur=s;if(s==='cart')drawCart();ph.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.dataset.s===s))}go.cur='cat';
  ph.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;user=true;
   if(b.dataset.k!==undefined){change(+b.dataset.k,+b.dataset.d);return}
