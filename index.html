@@ -308,7 +308,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;margin-top:60px;back
 .vs .yes{background:linear-gradient(160deg,rgba(30,91,255,.35),rgba(10,22,64,.9));border-color:rgba(34,200,255,.6);box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 60px rgba(30,91,255,.25)}
 .vs h3{font:400 40px Bebas;margin-bottom:22px;display:flex;align-items:center;gap:12px}
 .vs .no h3{color:#FF8A98}.vs .yes h3{color:#fff}
-.vs .yes h3 img{height:34px;width:auto}
+.vs h3 img{height:46px;width:auto;margin-top:-4px}
+.vs .yes h3 img{filter:drop-shadow(0 0 14px rgba(34,200,255,.55))}
+.vs .no h3 img{filter:grayscale(1) brightness(.75);opacity:.7}
+@media (max-width:640px){.vs h3 img{height:38px}}
 .vs ul{list-style:none;display:grid;gap:14px}
 .vs li{display:flex;gap:14px;align-items:flex-start;font:800 16px/1.4 Mont}
 .vs .no li{color:#c4b3c2}
@@ -647,7 +650,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
   </div>
   <div class="vs">
    <div class="col no rv">
-    <h3>Sem a Jottas</h3>
+    <h3>Sem a <img src="assets/logo.webp" alt="Jottas Digital" width="128" height="46"></h3>
     <ul>
      <li><i>✕</i>Catálogo em PDF desatualizado</li>
      <li><i>✕</i>Pedido perdido no meio das conversas</li>
@@ -659,7 +662,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    </div>
    <div class="mid rv d1"><span>VS</span></div>
    <div class="col yes rv d2">
-    <h3><img src="assets/logo.webp" alt="" width="94" height="34">Com a Jottas</h3>
+    <h3>Com a <img src="assets/logo.webp" alt="Jottas Digital" width="128" height="46"></h3>
     <ul>
      <li><i>✓</i>Catálogo online sempre atualizado</li>
      <li><i>✓</i>Pedido pronto e organizado no WhatsApp</li>
