@@ -589,6 +589,67 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 .card .fts li:last-child .ft{border-bottom:0}
 .fts-hint{margin-top:14px;font-size:13px;color:rgba(191,239,255,.6)}
 @media (prefers-reduced-motion:reduce){.fx,.ft i,.ft i:after{transition:none}}
+
+/* nums: destaque */
+@property --na{syntax:'<angle>';inherits:false;initial-value:0deg}
+.nums{position:relative;margin-top:90px;gap:0;border-radius:30px;border:1.5px solid transparent;background:radial-gradient(120% 140% at 50% 0%,rgba(30,91,255,.28),transparent 60%) padding-box,linear-gradient(160deg,#0b1a52,#050c2a) padding-box,conic-gradient(from var(--na),rgba(34,200,255,.12),var(--cyan) 12%,rgba(30,91,255,.8) 22%,rgba(34,200,255,.12) 34%,rgba(34,200,255,.12) 62%,var(--cyan) 75%,rgba(34,200,255,.12) 88%) border-box;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 90px rgba(30,91,255,.22);animation:nspin 7s linear infinite;overflow:hidden}
+@keyframes nspin{to{--na:360deg}}
+.nums:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(34,200,255,.05) 0 1px,transparent 1px 46px);-webkit-mask:linear-gradient(transparent,#000 50%,transparent);mask:linear-gradient(transparent,#000 50%,transparent);pointer-events:none}
+.nums div{position:relative;z-index:1;padding:56px 22px 50px;background:none;border:0;border-radius:0;text-align:center}
+.nums div+div:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:linear-gradient(transparent,rgba(34,200,255,.7),transparent)}
+.nums b{font-size:clamp(76px,8.6vw,128px);letter-spacing:1px;filter:drop-shadow(0 0 24px rgba(34,200,255,.55))}
+.nums span{display:block;margin-top:10px;color:#fff;font:900 18px/1.25 Mont}
+.nums small{display:block;margin:8px auto 0;max-width:230px;color:var(--muted);font:600 14px/1.5 Mont}
+@media (max-width:1020px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3):before{display:none}.nums div:nth-child(n+3):after{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(34,200,255,.7),transparent)}}
+@media (max-width:640px){.nums{margin-top:50px;border-radius:24px}.nums div{padding:34px 12px 30px}.nums b{font-size:66px}.nums span{font-size:14.5px}.nums small{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.nums{animation:none}}
+/* sistemas: diversos */
+.sys-head{margin-bottom:90px}
+.sys-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.sys-chips li{padding:10px 18px;border-radius:999px;border:1px solid rgba(34,200,255,.35);background:rgba(13,26,69,.6);font:800 14px Mont;color:#D7E2FF;transition:.3s}
+.sys-chips li:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 22px rgba(34,200,255,.3)}
+.sys-chips li.more{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;color:#fff}
+.dash-split{margin-top:140px}
+.dash-stage{position:relative}
+.dash{position:relative;z-index:1;border-radius:22px;background:linear-gradient(160deg,#0e1c4c,#060d2b);border:1px solid rgba(34,200,255,.4);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 70px rgba(30,91,255,.28);overflow:hidden;font-family:Mont}
+.db-top{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.db-dots{display:flex;gap:6px}.db-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.db-dots i+i{background:#febc2e}.db-dots i+i+i{background:#28c840}
+.db-title small{display:block;font:700 11px Mont;color:var(--muted)}.db-title b{font:900 15px Mont}
+.db-seg{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:11px;background:rgba(255,255,255,.06)}
+.db-seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:8px;font:800 12px Mont;color:var(--muted);transition:.25s}
+.db-seg button.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(30,91,255,.5)}
+.db-seg button:focus-visible{outline:2px solid var(--cyan)}
+.db-body{padding:16px;display:grid;gap:12px}
+.db-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.db-kpi,.db-card{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(34,200,255,.16)}
+.db-kpi{padding:13px 14px}
+.db-kpi small{display:block;font:700 11.5px Mont;color:var(--muted)}
+.db-kpi b{display:block;margin:4px 0 2px;font:400 30px/1 Bebas;letter-spacing:.5px;color:#fff;white-space:nowrap}
+.db-kpi em{font:800 11.5px Mont;font-style:normal;color:#2fe39a}.db-kpi em:before{content:"▲ ";font-size:9px}.db-kpi em s{text-decoration:none}
+.db-row{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.db-card{padding:14px}
+.db-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.db-h b{font:900 13.5px Mont}.db-h small{font:700 11px Mont;color:var(--muted)}
+.db-bars{display:flex;align-items:flex-end;gap:7px;height:156px;margin-top:8px;padding-top:26px;box-sizing:border-box}
+.db-bars i{flex:1;position:relative;height:var(--h,10%);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--cyan),rgba(30,91,255,.75));opacity:.8;transition:height .7s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .3s}
+.db-bars i.top{opacity:1;box-shadow:0 0 18px rgba(34,200,255,.6)}
+.db-bars i:hover{opacity:1}
+.db-bars i:after{content:attr(data-v);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:3px 7px;border-radius:6px;background:#fff;color:#071233;font:800 10.5px Mont;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.db-bars i:hover:after,.db-bars i.top:after{opacity:1}
+.db-x{display:flex;gap:7px;margin-top:7px}.db-x span{flex:1;text-align:center;font:700 10px Mont;color:var(--muted)}
+.db-team ul{list-style:none;display:grid;gap:9px;margin-top:12px}
+.db-team li{display:flex;align-items:center;gap:9px}
+.db-team .av{position:relative;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 10.5px Mont;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.db-team .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#2fe39a;border:2px solid #0a1640}
+.db-team li div{min-width:0}.db-team li b{display:block;font:800 12.5px Mont}.db-team li small{display:block;font:600 10.5px Mont;color:var(--muted)}
+.db-team .lv{margin-left:auto;padding:3px 8px;border-radius:6px;font:800 10px Mont;font-style:normal;color:#BFEFFF;background:rgba(34,200,255,.12);border:1px solid rgba(34,200,255,.3)}
+.db-team .lv.a{color:#fff;background:rgba(30,91,255,.5);border-color:transparent}
+.db-sec{display:flex;align-items:center;gap:7px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(34,200,255,.14);font:700 10.5px Mont;color:#2fe39a}
+.db-sec svg{width:14px;height:14px;flex:none}
+@media (max-width:1020px){.dash-split{margin-top:90px}.dash-split .dash-stage{order:2}}
+@media (max-width:640px){.sys-head{margin-bottom:50px}.sys-chips{gap:8px}.sys-chips li{font-size:12.5px;padding:8px 13px}.dash-split{margin-top:70px}
+ .db-top{flex-wrap:wrap;padding:12px 14px}.db-seg{margin-left:0;width:100%}.db-seg button{flex:1;text-align:center}
+ .db-body{padding:12px}.db-kpis{gap:7px}.db-kpi{padding:10px}.db-kpi b{font-size:22px}.db-kpi small,.db-kpi em{font-size:10px}.db-kpi em s{display:none}
+ .db-row{grid-template-columns:1fr}.db-bars{height:140px}}
 </style>
 </head>
 <body>
@@ -704,7 +765,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
     <div class="ico"><svg><use href="#s-site"/></svg></div>
     <h3>Sites profissionais</h3>
     <p>Seu negócio aberto 24 horas, aparecendo no Google e passando confiança pra quem te encontra.</p>
-    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Rápido e bonito no celular<i aria-hidden="true"></i></button><div class="fx"><p>A maioria dos seus clientes vai te achar pelo celular. Site lento ou torto faz a pessoa desistir em segundos, e ela vai pro concorrente.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Aparece no Google<i aria-hidden="true"></i></button><div class="fx"><p>Seu site é preparado pra ser encontrado quando alguém da sua região pesquisa pelo que você vende.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Botão direto pro WhatsApp<i aria-hidden="true"></i></button><div class="fx"><p>Quem gostou do que viu fala com você na hora, com um toque. Sem formulário, sem espera.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Hospedagem e manutenção na mensalidade<i aria-hidden="true"></i></button><div class="fx"><p>Você não precisa entender de domínio, servidor nem atualização. A gente cuida de tudo e o site fica sempre no ar.</p></div></li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Rápido e bonito<i aria-hidden="true"></i></button><div class="fx"><p>Abre na hora e impressiona em qualquer tela. Site lento ou feio faz o cliente desistir em segundos, e ele vai direto pro concorrente.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Aparece no Google<i aria-hidden="true"></i></button><div class="fx"><p>Seu site é preparado pra ser encontrado quando alguém da sua região pesquisa pelo que você vende.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Feito estrategicamente pra vender<i aria-hidden="true"></i></button><div class="fx"><p>Cada parte do site é pensada pra transformar visita em cliente: a mensagem certa, no lugar certo, levando a pessoa direto pro seu WhatsApp.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Suporte, segurança e manutenção<i aria-hidden="true"></i></button><div class="fx"><p>A gente cuida de tudo por você: site sempre no ar, protegido e atualizado, com suporte de verdade sempre que precisar. Tudo incluso na mensalidade.</p></div></li></ul>
    </article>
    <article class="card rv d2">
     <span class="n">03</span>
@@ -718,7 +779,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
     <div class="ico"><svg><use href="#s-cam"/></svg></div>
     <h3>Filmagens / fotos profissionais e aéreas</h3>
     <p>Gravamos sua empresa, seus produtos e seu trabalho, e entregamos tudo editado.</p>
-    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Celular e câmera profissional<i aria-hidden="true"></i></button><div class="fx"><p>Usamos o equipamento certo pra cada situação, com qualidade de produção profissional.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Imagens aéreas<i aria-hidden="true"></i></button><div class="fx"><p>Fotos e vídeos do alto que mostram sua empresa, obra ou propriedade de um jeito que impressiona.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Sua empresa, seus produtos e seu trabalho<i aria-hidden="true"></i></button><div class="fx"><p>Vamos até você e gravamos o seu dia a dia, sua equipe, seus produtos e serviços.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Edição pronta pra postar<i aria-hidden="true"></i></button><div class="fx"><p>Você recebe tudo editado, no formato certo pra cada rede social. É só publicar.</p></div></li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Qualidade de produção profissional<i aria-hidden="true"></i></button><div class="fx"><p>Imagem bonita, som limpo e enquadramento caprichado. Um material à altura da sua marca, que passa confiança logo no primeiro olhar.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Imagens aéreas<i aria-hidden="true"></i></button><div class="fx"><p>Fotos e vídeos do alto que mostram sua empresa, obra ou propriedade de um jeito que impressiona.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Sua empresa, seus produtos e seu trabalho<i aria-hidden="true"></i></button><div class="fx"><p>Vamos até você e gravamos o seu dia a dia, sua equipe, seus produtos e serviços.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Edição pronta pra postar<i aria-hidden="true"></i></button><div class="fx"><p>Você recebe tudo editado, no formato certo pra cada rede social. É só publicar.</p></div></li></ul>
    </article>
    <article class="card rv d1">
     <span class="n">05</span>
@@ -732,15 +793,15 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
     <div class="ico"><svg><use href="#s-ai"/></svg></div>
     <h3>Automação e IA</h3>
     <p>Tecnologia trabalhando no seu lugar: menos tarefa repetida, menos erro e mais tempo pra vender.</p>
-    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Processos sem papel nem caderno<i aria-hidden="true"></i></button><div class="fx"><p>Tarefas do dia a dia feitas no digital, com menos retrabalho e menos coisa esquecida.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Atendimento automático<i aria-hidden="true"></i></button><div class="fx"><p>Respostas rápidas pros clientes a qualquer hora, mesmo quando você está ocupado.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Tudo integrado<i aria-hidden="true"></i></button><div class="fx"><p>Site, sistema, redes sociais e WhatsApp conversando entre si, sem você precisar copiar informação de um lugar pro outro.</p></div></li></ul>
+    <ul class="fts"><li><button type="button" class="ft" aria-expanded="false">Processos sem papel nem caderno<i aria-hidden="true"></i></button><div class="fx"><p>Tarefas do dia a dia feitas no digital, com menos retrabalho e menos coisa esquecida.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Atendimento automático<i aria-hidden="true"></i></button><div class="fx"><p>Respostas rápidas pros clientes a qualquer hora, mesmo quando você está ocupado.</p></div></li><li><button type="button" class="ft" aria-expanded="false">Lembretes e avisos automáticos<i aria-hidden="true"></i></button><div class="fx"><p>Confirmação de pedido, lembrete de horário e aviso de pagamento enviados sozinhos pros seus clientes, sem você precisar lembrar de nada.</p></div></li></ul>
    </article>
   </div>
   <p class="fts-hint center rv">Toque em cada item pra ver como ele ajuda o seu negócio.</p>
-  <div class="nums">
-   <div class="rv"><b data-n="6">6</b><span>serviços num lugar só</span></div>
-   <div class="rv d1"><b data-n="1">1</b><span>parceiro cuidando de tudo</span></div>
-   <div class="rv d2"><b data-n="24" data-s="h">24h</b><span>seu negócio aberto online</span></div>
-   <div class="rv d3"><b data-n="100" data-s="%">100%</b><span>sob medida pro seu negócio</span></div>
+  <div class="nums rv">
+   <div><b data-n="6">6</b><span>serviços num lugar só</span><small>Site, sistema, redes sociais, vídeo, tráfego e automação</small></div>
+   <div><b data-n="1">1</b><span>parceiro cuidando de tudo</span><small>Um contato só, sem ficar correndo atrás de fornecedor</small></div>
+   <div><b data-n="24" data-s="h">24h</b><span>seu negócio aberto online</span><small>Vendendo até enquanto você dorme</small></div>
+   <div><b data-n="100" data-s="%">100%</b><span>sob medida</span><small>Feito do jeito que o seu negócio funciona</small></div>
   </div>
  </div>
 </section>
@@ -783,6 +844,14 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 
 <!-- SISTEMAS -->
 <section id="sistemas">
+ <div class="wrap">
+  <div class="sec-head center sys-head">
+   <span class="tag rv">Sistemas com mensalidade</span>
+   <h2 class="H rv d1">Um sistema pra cada <span class="cy glow">necessidade</span></h2>
+   <p class="rv d2">Catálogo com pedido no WhatsApp é o nosso carro-chefe, mas a gente desenvolve o sistema que a sua empresa precisar.</p>
+   <ul class="sys-chips rv d3"><li>Catálogo e pedidos</li><li>Dashboard e relatórios</li><li>Controle de funcionários</li><li>Estoque</li><li>Financeiro</li><li>Agendamentos</li><li>Ordens de serviço</li><li>Cadastro de clientes</li><li class="more">e o que você imaginar</li></ul>
+  </div>
+ </div>
  <div class="wrap split">
   <div class="phone-stage rv">
    <div class="halo2" aria-hidden="true"></div>
@@ -808,7 +877,7 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <div class="jmini" aria-hidden="true"><img src="assets/04-apontando.webp" alt="" width="746" height="1093" loading="lazy"></div>
   </div>
   <div>
-   <span class="tag rv">Sistemas com mensalidade</span>
+   <span class="tag rv">Catálogo e pedidos</span>
    <h2 class="H rv d1">Seu pedido chega <span class="cy glow">pronto</span> no WhatsApp</h2>
    <p class="lead rv d2">Sem catálogo em PDF desatualizado, sem pedido perdido no meio das conversas. Seu cliente escolhe, monta o carrinho e o pedido chega organizado pra você.</p>
    <span class="try rv d2">Teste aí: monte um pedido no celular e envie</span>
@@ -819,6 +888,44 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
     <li class="rv d3"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Mensalidade acessível<small>Sem investimento alto pra começar. Sistema próprio não é só pra empresa grande.</small></div></li>
    </ul>
    <a class="btn btn-wa rv d4" href="https://wa.me/5566999078897?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20sistema%20de%20cat%C3%A1logo%20e%20pedidos." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero um sistema assim</a>
+  </div>
+ </div>
+ <div class="wrap split dash-split">
+  <div>
+   <span class="tag rv">Dashboard e relatórios</span>
+   <h2 class="H rv d1">Sua operação <span class="cy glow">sob controle</span></h2>
+   <p class="lead rv d2">Pra quem já tem a operação rodando e quer controlar mais: vendas, estoque, equipe e financeiro num painel só, atualizado em tempo real, no computador ou no celular.</p>
+   <span class="try rv d2">Teste aí: troque o período no painel</span>
+   <ul class="checks">
+    <li class="rv"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Números em tempo real<small>Faturamento, pedidos e ticket médio sem esperar o mês fechar.</small></div></li>
+    <li class="rv d1"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Relatórios prontos<small>Saiba o que mais vende, quem mais compra e onde está o gargalo.</small></div></li>
+    <li class="rv d2"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Controle de funcionários<small>Login individual, permissão por cargo e histórico de quem fez o quê.</small></div></li>
+    <li class="rv d3"><span class="ok"><svg><use href="#i-chk"/></svg></span><div>Segurança dos seus dados<small>Acesso protegido e cópias de segurança automáticas.</small></div></li>
+   </ul>
+   <a class="btn btn-wa rv d4" href="https://wa.me/5566999078897?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20sistema%20com%20dashboard%20e%20relat%C3%B3rios." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero um painel assim</a>
+  </div>
+  <div class="dash-stage rv">
+   <div class="halo2" aria-hidden="true"></div>
+   <div class="dash" id="dash" role="group" aria-label="Demonstração de dashboard">
+    <div class="db-top"><span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="db-title"><small>Painel de gestão</small><b>Sua Empresa</b></div>
+     <div class="db-seg" role="tablist" aria-label="Período"><button type="button" class="on" data-p="0">Hoje</button><button type="button" data-p="1">Semana</button><button type="button" data-p="2">Mês</button></div></div>
+    <div class="db-body">
+     <div class="db-kpis">
+      <div class="db-kpi"><small>Faturamento</small><b data-k="0">R$ 0</b><em data-d="0">+0%</em></div>
+      <div class="db-kpi"><small>Pedidos</small><b data-k="1">0</b><em data-d="1">+0%</em></div>
+      <div class="db-kpi"><small>Ticket médio</small><b data-k="2">R$ 0</b><em data-d="2">+0%</em></div>
+     </div>
+     <div class="db-row">
+      <div class="db-card db-chart"><div class="db-h"><b>Vendas</b><small class="db-per">por horário</small></div><div class="db-bars" aria-hidden="true"></div><div class="db-x" aria-hidden="true"></div></div>
+      <div class="db-card db-team"><div class="db-h"><b>Equipe e acessos</b></div>
+       <ul><li><span class="av">AN</span><div><b>Ana</b><small>Administradora</small></div><em class="lv a">Total</em></li>
+       <li><span class="av">BR</span><div><b>Bruno</b><small>Vendas</small></div><em class="lv">Vendas</em></li>
+       <li><span class="av">CA</span><div><b>Carla</b><small>Estoque</small></div><em class="lv">Estoque</em></li></ul>
+       <p class="db-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acesso protegido · backup automático</p>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
@@ -1106,6 +1213,25 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('.nums b').forEach(b=>cio.observe(b));
 // card features accordion
 document.querySelectorAll('.fts').forEach(u=>u.addEventListener('click',e=>{const b=e.target.closest('.ft');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';u.querySelectorAll('.ft').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!o))}));
+// dashboard demo
+(()=>{const d=document.getElementById('dash');if(!d)return;
+const D=[{k:[4280,37,115.7],dl:[12,8,4],per:'por horário',x:['8h','10h','12h','14h','16h','18h','20h'],v:[320,540,890,610,720,980,220]},
+{k:[28940,246,117.6],dl:[9,6,3],per:'por dia',x:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],v:[3100,3480,3920,4150,5260,6040,2990]},
+{k:[118300,1012,116.9],dl:[18,14,5],per:'por semana do mês',x:['1','5','10','15','20','25','30'],v:[14200,16800,15900,18400,17100,19800,16100]}];
+const money=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v<1000?2:0,maximumFractionDigits:v<1000?2:0});
+const fm=[money,v=>Math.round(v).toLocaleString('pt-BR'),money];
+const K=[...d.querySelectorAll('[data-k]')],E=[...d.querySelectorAll('[data-d]')],bars=d.querySelector('.db-bars'),xs=d.querySelector('.db-x'),per=d.querySelector('.db-per'),btns=[...d.querySelectorAll('.db-seg button')];
+bars.innerHTML='<i></i>'.repeat(7);xs.innerHTML='<span></span>'.repeat(7);const B=[...bars.children],X=[...xs.children];
+let cur=[0,0,0],idx=-1,user=false,timer;
+function show(n){idx=n;const o=D[n];btns.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-selected',i===n)});per.textContent=o.per;
+ const mx=Math.max(...o.v);B.forEach((b,i)=>{b.style.setProperty('--h',Math.max(6,o.v[i]/mx*100)+'%');b.dataset.v=money(o.v[i]).replace(',00','');b.classList.toggle('top',o.v[i]===mx)});X.forEach((x,i)=>x.textContent=o.x[i]);
+ E.forEach((e,i)=>e.innerHTML='+'+o.dl[i]+'%<s> vs anterior</s>');
+ const from=cur.slice(),to=o.k,t0=performance.now();cur=to.slice();
+ if(RM){K.forEach((k,i)=>k.textContent=fm[i](to[i]));return}
+ (function f(t){const q=Math.min(1,(t-t0)/800),e=1-Math.pow(1-q,3);K.forEach((k,i)=>{let v=from[i]+(to[i]-from[i])*e;if(i!==2||q<1)v=i===2?v:Math.round(v);k.textContent=fm[i](i===2?Math.round(v*10)/10:v)});if(q<1)requestAnimationFrame(f)})(t0)}
+btns.forEach((b,i)=>b.addEventListener('click',()=>{user=true;clearInterval(timer);show(i)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(idx<0)show(0);if(!user&&!RM&&!timer)timer=setInterval(()=>show((idx+1)%3),4200)}else if(timer){clearInterval(timer);timer=null}}),{threshold:.4});io.observe(d);
+})();
 // interactive catalog (mini app)
 (()=>{const ph=document.getElementById('demo');if(!ph)return;
  const P=[
