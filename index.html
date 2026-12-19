@@ -567,6 +567,11 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
 @media (max-width:1020px){.phone-stage .jmini{display:none}}
 .ap-t em{white-space:nowrap}.ap-bar-l{white-space:nowrap}
 @media (max-width:640px){.phone.app{width:min(320px,88vw);height:600px}.ap-th{width:44px;height:44px}.ap-t{font-size:12px}.ap-t s{display:block;margin:2px 0 0}.ap-bar{font-size:12.5px;padding-left:14px}}
+
+.ap-th{background:#0b1638;overflow:visible}
+.ap-th img{width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ap-th i{z-index:1}
+.ap-tabs{overflow-x:auto;scrollbar-width:none}.ap-tabs::-webkit-scrollbar{display:none}.ap-tabs button{flex:none}
 </style>
 </head>
 <body>
@@ -765,19 +770,19 @@ linear-gradient(#41557f,#41557f) 75% 70%/110px 110px no-repeat,
    <div class="halo2" aria-hidden="true"></div>
    <div class="phone app" id="demo" role="group" aria-label="Demonstração do catálogo online">
     <section class="scr on" data-s="cat">
-     <div class="ap-top"><div><small>Catálogo online</small><b>Loja Exemplo</b></div><button type="button" class="ap-cartbtn" data-go="cart" aria-label="Ver carrinho"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 11h10.6l2-8H6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg><em class="ap-count">0</em></button></div>
-     <div class="ap-tabs" role="tablist"><button type="button" class="on" data-f="all">Todos</button><button type="button" data-f="new">Novidades</button><button type="button" data-f="promo">Promo</button></div>
+     <div class="ap-top"><div><small>Catálogo online</small><b>Distribuidora Exemplo</b></div><button type="button" class="ap-cartbtn" data-go="cart" aria-label="Ver carrinho"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 11h10.6l2-8H6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg><em class="ap-count">0</em></button></div>
+     <div class="ap-tabs" role="tablist"><button type="button" class="on" data-f="all">Todos</button><button type="button" data-f="agua">Água</button><button type="button" data-f="refri">Refri</button><button type="button" data-f="cerveja">Cerveja</button></div>
      <div class="ap-list"></div>
      <button type="button" class="ap-bar" data-go="cart" disabled><span class="ap-bar-l">Toque no + pra montar o pedido</span><span class="ap-bar-r"></span></button>
     </section>
     <section class="scr" data-s="cart">
-     <div class="ap-top"><button type="button" class="ap-back" data-go="cat" aria-label="Voltar ao catálogo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><small>Loja Exemplo</small><b>Seu pedido</b></div></div>
+     <div class="ap-top"><button type="button" class="ap-back" data-go="cat" aria-label="Voltar ao catálogo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><small>Distribuidora Exemplo</small><b>Seu pedido</b></div></div>
      <div class="ap-cart"></div>
      <div class="ap-sum"><span>Total</span><b class="ap-total">R$ 0,00</b></div>
      <button type="button" class="ap-send"><svg><use href="#i-wa"/></svg>Enviar pedido no WhatsApp</button>
     </section>
     <section class="scr" data-s="chat">
-     <div class="ap-wa"><div class="ap-av">L</div><div><b>Loja Exemplo</b><small class="ap-st">online</small></div></div>
+     <div class="ap-wa"><div class="ap-av">D</div><div><b>Distribuidora Exemplo</b><small class="ap-st">online</small></div></div>
      <div class="ap-msgs" aria-live="polite"></div>
      <button type="button" class="ap-new">Fazer novo pedido</button>
     </section>
@@ -1083,38 +1088,22 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('.nums b').forEach(b=>cio.observe(b));
 // interactive catalog (mini app)
 (()=>{const ph=document.getElementById('demo');if(!ph)return;
- const ic={
-  batom:'<path d="M9 21h6V11H9zM10 11V6l4-3v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  perfume:'<rect x="6" y="9" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9V5h4v4M9 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-  camiseta:'<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  tenis:'<path d="M2 15c0-4 2-7 5-7l3 3 4-1c4 1 6 3 8 5v3H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 16h20" stroke="currentColor" stroke-width="1.8"/>',
-  lanche:'<path d="M4 10a8 5 0 0 1 16 0zM3 13h18M4 16h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  acai:'<path d="M5 8h14l-2 13H7zM4 8h16M13 8l2-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
-  bebida:'<path d="M10 2h4v4l2 3v13H8V9l2-3zM8 13h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="4" height="7" rx="1.5" fill="currentColor"/><rect x="17" y="14" width="4" height="7" rx="1.5" fill="currentColor"/>',
-  capinha:'<rect x="7" y="2" width="10" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="6" r="1.3" fill="currentColor"/>',
-  skincare:'<rect x="6" y="10" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.5" y="6" width="9" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-  garrafa:'<rect x="8" y="6" width="8" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="2" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11h8" stroke="currentColor" stroke-width="1.8"/>',
-  bone:'<path d="M3 15a9 7 0 0 1 18 0zM3 15h11l7 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'};
  const P=[
-  {n:'Batom matte',p:29.9,i:'batom',g:'#FF6FA8,#C13CFF',t:'new'},
-  {n:'Perfume 100ml',p:189.9,o:229.9,i:'perfume',g:'#FFC23D,#FF7A3D',t:'promo'},
-  {n:'Camiseta básica',p:59.9,i:'camiseta',g:'#22C8FF,#1E5BFF'},
-  {n:'Tênis casual',p:249.9,i:'tenis',g:'#38E08C,#14a86a',t:'new'},
-  {n:'Hambúrguer artesanal',p:32.9,o:38.9,i:'lanche',g:'#FF9F43,#E2552C',t:'promo'},
-  {n:'Açaí 500ml',p:22,i:'acai',g:'#9B5CFF,#5B2BC9'},
-  {n:'Refrigerante 2L',p:11.9,i:'bebida',g:'#FF4A5E,#B8173A'},
-  {n:'Fone bluetooth',p:129.9,i:'fone',g:'#4D6BFF,#2238B8',t:'new'},
-  {n:'Capinha de celular',p:39.9,o:49.9,i:'capinha',g:'#2EE6D6,#0E8FA8',t:'promo'},
-  {n:'Kit skincare',p:119.9,i:'skincare',g:'#FFB3C7,#E26A92'},
-  {n:'Garrafa térmica',p:79.9,i:'garrafa',g:'#7FA7C9,#3F6688',t:'new'},
-  {n:'Boné aba curva',p:69.9,o:89.9,i:'bone',g:'#5A6B9E,#2C3866',t:'promo'}];
+  {n:'Água mineral 500ml',p:2.5,c:'agua',img:'agua-500'},
+  {n:'Água com gás 500ml',p:3.5,c:'agua',img:'agua-gas',t:'new'},
+  {n:'Água mineral 1,5L',p:4.9,o:5.9,c:'agua',img:'agua-15',t:'promo'},
+  {n:'Refrigerante cola 2L',p:9.9,o:11.9,c:'refri',img:'refri-cola',t:'promo'},
+  {n:'Refrigerante laranja 2L',p:8.9,c:'refri',img:'refri-laranja'},
+  {n:'Refrigerante limão 2L',p:8.9,c:'refri',img:'refri-limao',t:'new'},
+  {n:'Cerveja long neck 330ml',p:6.9,c:'cerveja',img:'cerveja-longneck'},
+  {n:'Pack 12 latas 350ml',p:49.9,o:59.9,c:'cerveja',img:'cerveja-pack',t:'promo'},
+  {n:'Chopp pilsen 1L',p:24.9,c:'cerveja',img:'cerveja-chopp',t:'new'}];
  const q=P.map(()=>0);let f='all',user=false;
  const $=c=>ph.querySelector(c),list=$('.ap-list'),cart=$('.ap-cart'),bar=$('.ap-bar'),cbtn=$('.ap-cartbtn'),msgs=$('.ap-msgs'),send=$('.ap-send'),nw=$('.ap-new');
  const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
- const th=(x)=>`<span class="ap-th" style="background:linear-gradient(135deg,${x.g})"><svg viewBox="0 0 24 24">${ic[x.i]}</svg>${x.t==='new'?'<i>NOVO</i>':x.t==='promo'?'<i class="pr">PROMO</i>':''}</span>`;
+ const th=(x)=>`<span class="ap-th"><img src="assets/catalogo/${x.img}.webp" alt="" width="120" height="120" loading="lazy">${x.t==='new'?'<i>NOVO</i>':x.t==='promo'?'<i class="pr">PROMO</i>':''}</span>`;
  const ctl=(k)=>q[k]?`<span class="ap-step"><button type="button" data-d="-1" data-k="${k}" aria-label="Diminuir ${P[k].n}">−</button><b>${q[k]}</b><button type="button" data-d="1" data-k="${k}" aria-label="Aumentar ${P[k].n}">+</button></span>`:`<button type="button" class="ap-add" data-d="1" data-k="${k}" aria-label="Adicionar ${P[k].n}">+</button>`;
- function drawList(){list.innerHTML=P.map((x,k)=>({x,k})).filter(({x})=>f==='all'||x.t===f).map(({x,k})=>`<div class="ap-p">${th(x)}<div class="ap-t">${x.n}<em>${brl(x.p)}${x.o?`<s>${brl(x.o)}</s>`:''}</em></div><span class="ap-c" data-k="${k}">${ctl(k)}</span></div>`).join('')}
+ function drawList(){list.innerHTML=P.map((x,k)=>({x,k})).filter(({x})=>f==='all'||x.c===f).map(({x,k})=>`<div class="ap-p">${th(x)}<div class="ap-t">${x.n}<em>${brl(x.p)}${x.o?`<s>${brl(x.o)}</s>`:''}</em></div><span class="ap-c" data-k="${k}">${ctl(k)}</span></div>`).join('')}
  function totals(){let n=0,t=0;q.forEach((v,k)=>{n+=v;t+=v*P[k].p});return{n,t}}
  function drawCart(){const it=q.map((v,k)=>({v,k})).filter(o=>o.v);cart.innerHTML=it.length?it.map(({v,k})=>`<div class="ap-ci">${th(P[k])}<div class="ap-t">${P[k].n}<em>${v}x · ${brl(v*P[k].p)}</em></div><span class="ap-c" data-k="${k}">${ctl(k)}</span></div>`).join(''):'<p class="ap-empty">Seu carrinho está vazio.</p>';send.disabled=!it.length}
  function upd(pop){const {n,t}=totals();$('.ap-count').textContent=n;cbtn.classList.toggle('has',n>0);if(pop){cbtn.classList.remove('pop');void cbtn.offsetWidth;cbtn.classList.add('pop')}
@@ -1136,9 +1125,9 @@ document.querySelectorAll('.nums b').forEach(b=>cio.observe(b));
   const tm=document.createElement('time');tm.innerHTML=`${hm} <i>✓✓</i>`;out.appendChild(tm);
   setTimeout(()=>tm.querySelector('i').classList.add('rd'),900);
   setTimeout(()=>{st.textContent='digitando...';const ty=add('in','<span class="ap-typing"><span></span><span></span><span></span></span>');ty.style.padding='0';
-   setTimeout(()=>{ty.remove();st.textContent='online';const r=add('in','');r.textContent='Pedido recebido! Já estamos separando tudo pra você. Qual a forma de pagamento: Pix, cartão ou dinheiro?';const t2=document.createElement('time');t2.textContent=hm;r.appendChild(t2);nw.classList.add('on')},1600)},1300)}
+   setTimeout(()=>{ty.remove();st.textContent='online';const r=add('in','');r.textContent='Pedido recebido! Já estamos separando tudo pra você. É pra entrega ou retirada? E a forma de pagamento: Pix, cartão ou dinheiro?';const t2=document.createElement('time');t2.textContent=hm;r.appendChild(t2);nw.classList.add('on')},1600)},1300)}
  drawList();upd();
- const dio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;dio.disconnect();[0,1,0].forEach((k,j)=>setTimeout(()=>{if(!user)change(k,1)},900+j*750))},{threshold:.5});dio.observe(ph)})();
+ const dio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;dio.disconnect();[3,7,3].forEach((k,j)=>setTimeout(()=>{if(!user)change(k,1)},900+j*750))},{threshold:.5});dio.observe(ph)})();
 // viewfinder
 (()=>{const vf=document.getElementById('vf');if(!vf)return;const tc=document.getElementById('tc'),lab=document.getElementById('vfm'),bt=[...vf.querySelectorAll('.modes button')];let sec=0,auto=true;
  setInterval(()=>{sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec/60)%60).padStart(2,'0'),s2=String(sec%60).padStart(2,'0');tc.textContent=`${h}:${m}:${s2}`},1000);
